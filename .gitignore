@@ -1,0 +1,42 @@
+# Python virtual environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+
+# Spark local artifacts
+metastore_db/
+spark-warehouse/
+derby.log
+*.lck
+
+# Local data files (do not version MovieLens raw data)
+ml-1m/
+ml-1m.zip
+
+# Logs and OS noise
+*.log
+.DS_Store
+Thumbs.db
+
+# Ignore all outputs by default
+outputs/*
+
+# Keep only the JSON required by the API
+!outputs/recommender/
+outputs/recommender/*
+
+!outputs/recommender/k_8/
+outputs/recommender/k_8/*
+!outputs/recommender/k_8/recommendations_by_user.json
+
+# Ignore lab artifacts not needed for API deployment
+spark-kmeans.py
+spark-kmeans.zip
+informe_recomendador.md
+*.zip
