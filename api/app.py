@@ -3,6 +3,7 @@ import os
 from typing import Any, Dict, List, Optional
 
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 
@@ -14,6 +15,15 @@ DATA_PATH = os.environ.get(
 app = FastAPI(
     title="MovieLens Recommender API",
     version="1.0.0",
+)
+
+# Permite consumir el API desde un frontend (evita errores CORS).
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
 )
 
 
